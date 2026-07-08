@@ -7,7 +7,6 @@ import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import Process from "@/components/Process";
-import Projects from "@/components/Projects";
 import Services from "@/components/Services";
 import Why from "@/components/Why";
 import { Language, translations } from "@/lib/translations";
@@ -54,7 +53,6 @@ export default function Home() {
         <Hero t={t} />
         <Services t={t} />
         <Process t={t} />
-        <Projects t={t} />
         <Why t={t} />
         <Contact t={t} />
         <Footer t={t} />

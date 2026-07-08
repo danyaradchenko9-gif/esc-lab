@@ -21,7 +21,6 @@ export default function Header({ language, setLanguage, theme, setTheme, mounted
   const links = [
     ["#services", t.nav.services],
     ["#process", t.nav.process],
-    ["#projects", t.nav.projects],
     ["#contact", t.nav.contact]
   ];
 

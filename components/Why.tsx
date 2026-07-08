@@ -8,7 +8,7 @@ export default function Why({ t }: { t: Translation }) {
   return (
     <section className="section-shell">
       <div className="grid gap-8 rounded-[2rem] border border-black/15 bg-white/78 p-6 shadow-ink backdrop-blur dark:border-white/15 dark:bg-white/[0.08] md:grid-cols-[0.85fr_1.15fr] md:p-10">
-        <SectionIntro eyebrow={t.why.eyebrow} title={t.why.title} />
+        <SectionIntro eyebrow={t.why.eyebrow} title={t.why.title} subtitle={t.why.subtitle} />
         <div className="grid gap-3 sm:grid-cols-2">
           {t.why.items.map((item, index) => (
             <motion.div

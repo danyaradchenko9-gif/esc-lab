@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import SectionIntro from "@/components/SectionIntro";
 import { Translation } from "@/lib/translations";
 
-const glyphs = ["//", "()", "[]", "++", "->", "<>", "**"];
+const glyphs = ["</>", "✦", "{ }", "⚡", "@", "₿", "↻"];
 
 export default function Services({ t }: { t: Translation }) {
   return (
