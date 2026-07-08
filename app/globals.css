@@ -69,6 +69,6 @@ body {
 @media (max-width: 768px) {
   .section-shell {
     width: min(100% - 24px, 1120px);
-    padding: 64px 0;
+    padding: 44px 0;
   }
 }

@@ -32,12 +32,12 @@ export default function Header({ language, setLanguage, theme, setTheme, mounted
       transition={{ duration: 0.55 }}
       className="sticky top-0 z-50 border-b border-black/10 bg-stone-50/78 backdrop-blur-xl transition-colors dark:border-white/10 dark:bg-neutral-950/72"
     >
-      <nav className="mx-auto flex h-20 w-[min(1120px,calc(100%_-_32px))] items-center justify-between">
+      <nav className="mx-auto flex h-16 w-[min(1120px,calc(100%_-_24px))] items-center justify-between sm:h-20 sm:w-[min(1120px,calc(100%_-_32px))]">
         <a href="#" className="flex items-center gap-3" aria-label="Esc. Lab home">
-          <span className="relative h-11 w-11 overflow-hidden rounded-full border border-black/20 bg-white dark:border-white/20">
+          <span className="relative h-10 w-10 overflow-hidden rounded-full border border-black/20 bg-white dark:border-white/20 sm:h-11 sm:w-11">
             <Image src="/assets/esclab-logo.png" alt="Esc. Lab ink eye logo" fill sizes="44px" className="object-cover dark:invert" />
           </span>
-          <span className="text-lg font-black tracking-normal">Esc. Lab</span>
+          <span className="text-base font-black tracking-normal text-black dark:text-white sm:text-lg">Esc. Lab</span>
         </a>
 
         <div className="hidden items-center gap-8 md:flex">
@@ -67,37 +67,47 @@ export default function Header({ language, setLanguage, theme, setTheme, mounted
           ))}
         </div>
 
-        <button
-          type="button"
-          onClick={() => setOpen((value) => !value)}
-          className="flex h-11 w-11 items-center justify-center rounded-full border border-black/15 bg-white/80 md:hidden dark:border-white/15 dark:bg-white/10"
-          aria-label={t.nav.menu}
-          aria-expanded={open}
-        >
-          <span className="grid gap-1.5">
-            <span className="h-0.5 w-5 bg-black dark:bg-white" />
-            <span className="h-0.5 w-5 bg-black dark:bg-white" />
-          </span>
-        </button>
+        <div className="flex items-center gap-2 md:hidden">
+          <ThemeToggle theme={theme} setTheme={setTheme} mounted={mounted} compact />
+          <button
+            type="button"
+            onClick={() => setOpen((value) => !value)}
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-black/15 bg-white/75 text-black outline-none transition hover:border-black/35 hover:bg-white focus-visible:ring-2 focus-visible:ring-black/25 dark:border-white/15 dark:bg-white/10 dark:text-white dark:hover:border-white/35 dark:hover:bg-white/[0.14] dark:focus-visible:ring-white/25"
+            aria-label={t.nav.menu}
+            aria-expanded={open}
+          >
+            <span className="grid gap-1.5">
+              <span className="h-0.5 w-5 bg-current" />
+              <span className="h-0.5 w-5 bg-current" />
+            </span>
+          </button>
+        </div>
       </nav>
 
       {open ? (
-        <div className="mx-auto mb-4 grid w-[min(100%_-_24px,1120px)] gap-3 rounded-2xl border border-black/10 bg-white/90 p-4 shadow-ink md:hidden dark:border-white/10 dark:bg-neutral-950/92">
+        <div className="mx-auto mb-4 grid w-[min(100%_-_24px,1120px)] gap-3 rounded-2xl border border-black/10 bg-white/90 p-4 text-black shadow-ink backdrop-blur-xl md:hidden dark:border-white/10 dark:bg-neutral-950/95 dark:text-white">
           {links.map(([href, label]) => (
-            <a key={href} href={href} onClick={() => setOpen(false)} className="rounded-xl px-3 py-3 text-sm font-bold hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black">
+            <a
+              key={href}
+              href={href}
+              onClick={() => setOpen(false)}
+              className="rounded-xl px-3 py-3 text-sm font-bold text-zinc-800 transition hover:bg-black hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/25 dark:text-zinc-100 dark:hover:bg-white dark:hover:text-black dark:focus-visible:ring-white/25"
+            >
               {label}
             </a>
           ))}
           <div className="flex flex-wrap gap-2 pt-2">
-            <ThemeToggle theme={theme} setTheme={setTheme} mounted={mounted} />
             {languages.map((item) => (
               <button
                 key={item.code}
                 type="button"
                 onClick={() => setLanguage(item.code)}
                 className={`rounded-full border px-3 py-2 text-xs font-bold ${
-                  language === item.code ? "border-black bg-black text-white dark:border-white dark:bg-white dark:text-black" : "border-black/20 bg-white dark:border-white/20 dark:bg-white/10"
+                  language === item.code
+                    ? "border-black bg-black text-white dark:border-white dark:bg-white dark:text-black"
+                    : "border-black/20 bg-white text-zinc-800 hover:border-black/40 dark:border-white/20 dark:bg-white/10 dark:text-zinc-100 dark:hover:border-white/40"
                 }`}
+                aria-label={`Switch language to ${item.name}`}
               >
                 {item.name}
               </button>
@@ -112,11 +122,13 @@ export default function Header({ language, setLanguage, theme, setTheme, mounted
 function ThemeToggle({
   theme,
   setTheme,
-  mounted
+  mounted,
+  compact = false
 }: {
   theme: Theme;
   setTheme: Dispatch<SetStateAction<Theme>>;
   mounted: boolean;
+  compact?: boolean;
 }) {
   const isDark = mounted && theme === "dark";
 
@@ -124,7 +136,7 @@ function ThemeToggle({
     <button
       type="button"
       onClick={() => setTheme((value) => (value === "dark" ? "light" : "dark"))}
-      className="group relative flex h-8 w-14 items-center rounded-full border border-black/15 bg-white/70 p-1 text-black shadow-sm outline-none transition duration-300 hover:border-black/35 hover:bg-white focus-visible:ring-2 focus-visible:ring-black/25 dark:border-white/20 dark:bg-white/10 dark:text-white dark:hover:border-white/35 dark:hover:bg-white/[0.14] dark:focus-visible:ring-white/25"
+      className={`${compact ? "h-8 w-[3.25rem]" : "h-8 w-14"} group relative flex items-center rounded-full border border-black/15 bg-white/70 p-1 text-black shadow-sm outline-none transition duration-300 hover:border-black/35 hover:bg-white focus-visible:ring-2 focus-visible:ring-black/25 dark:border-white/20 dark:bg-white/10 dark:text-white dark:hover:border-white/35 dark:hover:bg-white/[0.14] dark:focus-visible:ring-white/25`}
       aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
       aria-pressed={isDark}
       suppressHydrationWarning
@@ -137,7 +149,7 @@ function ThemeToggle({
       </span>
       <motion.span
         className="relative z-10 flex h-6 w-6 items-center justify-center rounded-full bg-black text-white shadow-[0_4px_18px_rgba(0,0,0,0.20)] transition-colors dark:bg-white dark:text-black"
-        animate={{ x: isDark ? 22 : 0 }}
+        animate={{ x: isDark ? (compact ? 20 : 22) : 0 }}
         transition={{ type: "spring", stiffness: 420, damping: 30 }}
       >
         {isDark ? <MoonIcon /> : <SunIcon />}
